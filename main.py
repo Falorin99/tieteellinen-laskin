@@ -1,27 +1,31 @@
-from calculator import tokenize, to_postfix
+
+from calculator import calculate
 
 
 def main() -> None:
-    """Lukee lausekkeita ja näyttää niiden tokenit sekä postfix-muodon."""
+    """Lukee lausekkeita ja säilyttää muuttujat ohjelman suorituksen ajan."""
+    variables: dict[str, float] = {}
     print("Tieteellinen laskin")
     print("Kirjoita 'exit' lopettaaksesi.")
 
     while True:
-        expression = input("Lauseke: ").strip()
+        try:
+            expression = input("Lauseke: ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print("\nOhjelma suljetaan.")
+            break
 
         if expression.lower() == "exit":
+            print("Ohjelma suljetaan.")
             break
         if not expression:
             print("Anna matemaattinen lauseke.")
             continue
 
         try:
-            tokens = tokenize(expression)
-            postfix = to_postfix(tokens)
-            print("Tokenit:", tokens)
-            print("Postfix:", " ".join(postfix))
-        except ValueError as error:
-            print("Error:", error)
+            print("Tulos:", calculate(expression, variables))
+        except (ValueError, ZeroDivisionError, OverflowError) as error:
+            print("Virhe:", error)
 
 
 if __name__ == "__main__":
